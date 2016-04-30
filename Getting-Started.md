@@ -25,7 +25,7 @@ More to be written...
 
 #### The TestWorld and DisplayAdapter
 
-In the constructor of the TestWorld you can see how to connect a display to the simulation.
+In the constructor of the BasicJView you can see how to connect a display to the simulation.
 ```Java
 testWorld = new TestWorld(); // Instantiate a world (a)
 testWorld.setDisplay(this); // This object implements DisplayAdapter (b)
