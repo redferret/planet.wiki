@@ -10,7 +10,7 @@ The object of interest is the BasicJView. Simply instantiate this to build a ver
 
 The simulation is still being planned out on how it will be built but the system is laid out as follows.
 
-The BasicJView extends a JFrame and uses a Frame object which is a modified JPanel that can render the data given by the simulation. The BasicJView also implements a DisplayAdapter that implements the basic method __repaint()__.
+The BasicJView extends a JFrame and uses a Frame object which is a modified JPanel that can render the data given by the simulation. The BasicJView also implements a DisplayAdapter that implements the basic method `repaint()`.
 
 The simulation internally will call this repaint method after the surface is updated. The draw method may be named repaint but it really is a post update method that is called after the surface has an iteration over it.
 
@@ -44,4 +44,9 @@ testWorld.start(); // Start the simulation (d)
 ```
 (a) - There will most likely be other types of world objects to instantiate but the TestWorld is the only one so far and you are able to create your own too.
 
-(b) - This is what connects the simulation and your display together by setting up the contract between your display and the simulation. When the simulation is finished updating the surface it will signal your display to _repaint_.
+(b) - This is what connects the simulation and your display together. When the simulation is finished updating the surface it will signal your display by calling the `repaint()` method.
+
+(c) - This is just for the Frame object so that it can access and render the surface. Your display will also need access to the surface to get data.
+
+(d) - Nothing will happen unless the simulation is started.
+
