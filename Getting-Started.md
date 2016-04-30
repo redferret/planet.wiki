@@ -42,3 +42,6 @@ setVisible(true);
         
 testWorld.start(); // Start the simulation (d)
 ```
+(a) - There will most likely be other types of world objects to instantiate but the TestWorld is the only one so far and you are able to create your own too.
+
+(b) - This is what connects the simulation and your display together by setting up the contract between your display and the simulation. When the simulation is finished updating the surface it will signal your display to _repaint_.
