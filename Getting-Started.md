@@ -22,3 +22,23 @@ The SurfaceMap encapsulates a Map of cells and other various methods for accessi
 The simulation can also be setup to have a high resolution surface, hopefully 2048x2048, by creating multiple SurfaceThreads that act on a section of the map. There are collisions of shared resources but it is still limited to only the edges of each section and the Map is concurrent and thread safe.
 
 More to be written...  
+
+#### The TestWorld and DisplayAdapter
+
+In the constructor of the TestWorld you can see how to connect a display to the simulation.
+```Java
+testWorld = new TestWorld(); // Instantiate a world (a)
+testWorld.setDisplay(this); // This object implements DisplayAdapter (b)
+        
+renderFrame = new Frame(SIZE, SIZE);
+renderFrame.registerMap(testWorld.getSurface()); // Register the world's surface with the Frame (c)
+add(renderFrame);
+        
+addWindowListener(new JAdapter());
+setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+setSize(SIZE, SIZE);
+setLocationRelativeTo(null);
+setVisible(true);
+        
+testWorld.start(); // Start the simulation (d)
+```
