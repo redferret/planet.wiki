@@ -15,3 +15,5 @@ Bigger and larger computers will support a larger surface and more threads. The 
 #### Surface division
 
 Good tip when dividing the surface, it's best to have an even division. For example for a 1024x1024 surface it would be best for even divisions like 2, 4, 6, and not 3, 5, or 7. For a thread division of 3 the surface should be about 1026x1026. The reason is simple, 1024 / 3 = 341.3333333 which isn't desirable. 1026 / 3 = 342. That is each thread works on a section that is 342x342 large. 
+
+Another good tip, you shouldn't be loading your CPUs with more than 2 threads for each core. It defeats the purpose and will begin to show performance issues. So 8 cores should have a thread division of anywhere between 2 and 4, inclusive, at most.
