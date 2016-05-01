@@ -28,7 +28,7 @@ More to be written...
 In the constructor of the BasicJView you can see how to connect a display to the simulation.
 ```Java
 testWorld = new TestWorld(); // Instantiate a world (a)
-testWorld.setDisplay(this); // This object implements DisplayAdapter (b)
+testWorld.getSurface().setDisplay(this); // This object implements DisplayAdapter (b)
         
 renderFrame = new Frame(SIZE, SIZE);
 renderFrame.registerMap(testWorld.getSurface()); // Register the world's surface with the Frame (c)
