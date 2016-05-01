@@ -18,4 +18,4 @@ Good tip when dividing the surface, it's best to have an even division. For exam
 
 Another good tip, you shouldn't be loading your CPUs with more than 2 threads for each core. It defeats the purpose and will begin to show performance issues. So 8 cores should have a thread division of anywhere between 2 and 4, inclusive, at most.
 
-A good size chunk for each thread can range from 256x256 - 512x512 but 512 is pushing it.
+A good size chunk for each thread can range from 256x256 - 512x512 but 512 is pushing it. This all depends on the computer the simulation is running on as well and these measurements are based on the current version 1.1 where only the hydrosphere and geosphere are being updated with no significant geological events occur. Just the movement of water and lava and sediment compaction to form new rock.
