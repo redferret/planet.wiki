@@ -40,7 +40,7 @@ setSize(SIZE, SIZE);
 setLocationRelativeTo(null);
 setVisible(true);
         
-testWorld.start(); // Start the simulation (d)
+testWorld.play(); // Start the simulation (d)
 ```
 (a) - There will most likely be other types of world objects to instantiate but the TestWorld is the only one so far and you are able to create your own too.
 
