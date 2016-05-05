@@ -44,7 +44,7 @@ testWorld.play(); // Start the simulation (d)
 ```
 (a) - There will most likely be other types of world objects to instantiate but the TestWorld is the only one so far and you are able to create your own too.
 
-(b) - This is what connects the simulation and your display together. When the simulation is finished updating the surface it will signal your display by calling the `repaint()` method.
+(b) - This is what connects the simulation and your display together. When the simulation is finished updating the surface it will signal your display by calling the `repaint()` method. The code snippet is inside a constructor that constructs an object that extends JFrame. Naturally this also contains the `repaint()` method.
 
 (c) - This is just for the Frame object so that it can access and render the surface. Your display will also need access to the surface to get data.
 
