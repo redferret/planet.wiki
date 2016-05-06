@@ -27,4 +27,6 @@ The final piece that can be changed while the simulation is active is the displa
 Planet.self().getSurface().displaySetting
 testWorld.getSurface().displaySetting
 ```
-The two lines above are equivalent, but keep in mind each new instantiation of the Planet class will reference the newest instance of the object using `Planet.self()`. `Planet.self()` is a quick reference to your planet without having to store a reference in all your classes.
+The two lines above are equivalent, but keep in mind each new instantiation of the Planet class will reference the newest instance of the object using `Planet.self()`. 
+
+`Planet.self()` is a quick reference to your planet without having to store a reference in all your classes.
