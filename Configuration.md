@@ -15,3 +15,16 @@ testWorld.getSurface().setDelay(500);
 The update to the surface set on the last line doesn't change the actual thread delay that works on the surface, this is just changing the update to the display and the planet's age.
 
 The timescale is set to Geological and we simply ass 10000 kg of basalt across to get a small crust formed.
+
+To change the internal thread speed, that ultimately updates the surface, is accessed using the following line
+```Java
+testWorld.getSurface().setThreadsDelay(delay);
+```
+This will cause all the threads to be set to the given delay in milliseconds.
+
+The final piece that can be changed while the simulation is active is the display settings.
+```Java
+Planet.self().getSurface().displaySetting
+testWorld.getSurface().displaySetting
+```
+The two lines above are equivalent, but keep in mind each new instantiation of the Planet object will reference the newest instance of the Planet class using using `Planet.self()`
