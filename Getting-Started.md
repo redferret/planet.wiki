@@ -10,6 +10,7 @@ The simulation's units are still pretty arbitrary but right now all the units ar
  * Density is in grams per liter OR kilograms per cubic meter
  * The Height is in meters
  * The Base of each cell is in square meters
+
 #### Basic Layout
 
 The simulation is still being planned out on how it will be built but the system is laid out as follows:
