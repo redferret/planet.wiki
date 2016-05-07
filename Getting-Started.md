@@ -13,7 +13,7 @@ The simulation's units are still pretty arbitrary but right now all the units ar
 
 #### Basic Layout
 
-The simulation is still being planned out on how it will be built but the system is laid out as follows:
+##### BasicJView
 
 The BasicJView extends a JFrame and uses a Frame object which is a modified JPanel that can render the data given by the simulation. The BasicJView also implements a DisplayAdapter that implements the method `repaint()`. The simulation internally will call this repaint method.
 
