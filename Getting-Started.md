@@ -7,7 +7,7 @@ The current system may not be as robust but it still needs some time to measure 
 The simulation's units are still pretty arbitrary but right now all the units are in metric.
  * Mass is in kilograms 
  * Volume is in cubic meters
- * Density is in grams per liter OR kilograms per cubic meter
+ * Density is in kilograms per cubic meter
  * The Height is in meters
  * The Base of each cell is in square meters
 
