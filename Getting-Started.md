@@ -35,7 +35,10 @@ PlanetSurface -> Atmosphere -> Biosphere -> Hydrosphere -> Geosphere -> Surface 
 The idea of this type of inheritance is to make the connection between all the systems on the planet. The HydroCell is a GeoCell but in a sense that the HydroCell extends the GeoCell and can act on the Geosphere.
 The Hydrosphere and Geosphere are just classes that get instantiated and encapsulate code that works on the surface in their own way. The Geosphere contains code that does geological things like sediment deposition, volcanoes, plate tectonics etc.
 
-This hierarchy is mostly useful to organize code. If all these abstractions were in one file, like Cell, or Surface, then these files would be _huge_.   
+This hierarchy is mostly useful to organize code. If all these abstractions were in one file, like Cell, or Surface, then these files would be _huge_.
+
+But this raises concerns about design with implementation inheritance rather than the better practices of interface inheritance. Interface inheritance makes sense and can be a much better design pattern than implementation inheritance because of the tight coupling issue that can be created but this simulation is at it's core has tightly coupled systems. The design is to make each inheritance as loosely coupled as possible while still using implementation inheritance patterns to keep the code organized and small in each file.
+ 
 
 #### The TestWorld and DisplayAdapter
 
