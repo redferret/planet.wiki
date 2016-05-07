@@ -1,7 +1,7 @@
 ### Multithreading
 The simulation gives the ability to create high resolution surfaces and break the surface into sections, usually even, and have multiple threads working concurrently on the same map. Although this shouldn't be thought of as a way to get high resolution maps on all computers you need to know how many cores your computer has to make this feature of the simulation worth something.
 
-When instantiating a new Planet, in this example TestWorld, you are given four parameters. `Planet (worldSize, CELL_SIZE_M, PLANET_DELAY, THREAD_COUNT)`. At this point in the simulation Planet and THREAD_COUNT number of threads are constructed. Planet is by default going to update itself every second. This will update the planet's age which will be used to trigger events.
+When instantiating a new Planet, in this example TestWorld, you are given five parameters. `Planet (worldSize, CELL_SIZE_M, AGE_STEP_DELAY, PLANET_DELAY, THREAD_COUNT)`. At this point in the simulation Planet and THREAD_COUNT number of threads are constructed. Planet is by default going to update itself every second. This will update the planet's age which will be used to trigger events.
 
 The number of threads isn't accurate but similar to `worldSize` in that it describes the dimensions. If you pass in a value of 1 then there will be only 1 surface thread. A value of 2 means there will be 4 surface threads. A value of 3 means there will be 9 surface threads, and so on. If your surface is going to be 1024x1024 then it would be useful on an 8 core PC to have around 9 or 16 threads working on the surface. 
 You can access thread statistics using:
