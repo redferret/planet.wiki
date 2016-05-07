@@ -37,7 +37,7 @@ The Hydrosphere and Geosphere are just classes that get instantiated and encapsu
 
 This hierarchy is mostly useful to organize code. If all these abstractions were in one file, like Cell, or Surface, then these files would be _huge_.
 
-But this raises concerns about design with implementation inheritance rather than the better practices of interface inheritance. Interface inheritance makes sense and can be a much better design pattern than implementation inheritance because of the tight coupling issue that can be created but this simulation is at it's core has tightly coupled systems. The design is to make each inheritance as loosely coupled as possible while still using implementation inheritance patterns to keep the code organized and small in each file.
+But this raises concerns about design with implementation inheritance rather than the better practices of interface inheritance. Interface inheritance makes sense and can be a much better design pattern than implementation inheritance because of the tight coupling issue that can be created but this simulation at it's core has tightly coupled systems. The design is to make each inheritance as loosely coupled as possible while still using implementation inheritance patterns to keep the code organized and small in each file.
  
 
 #### The TestWorld and DisplayAdapter
