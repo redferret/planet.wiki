@@ -15,7 +15,7 @@ The simulation's units are still pretty arbitrary but right now all the units ar
 
 ##### BasicJView
 
-The BasicJView extends a JFrame and uses a Frame object which is a modified JPanel that can render the data given by the simulation. The BasicJView also implements a DisplayAdapter that implements the method `repaint()`. The simulation internally will call this repaint method.
+The BasicJView extends a JFrame and uses a Frame object which is a modified JPanel that can render the data given by the simulation. The BasicJView also implements a DisplayAdapter that implements the method `update()`. The simulation internally will call this update method.
 
 The BasicJView also encapsulates TestWorld, a world test object used for writing unit tests and for other various testing purposes. The default constructor for TestWorld builds a world with 256x256 cells. Otherwise the parameter is the size of the world being simulated. 
 
