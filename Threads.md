@@ -59,7 +59,7 @@ private class HeatMantel implements Task {
 ```
 
 #### TaskFactory
-Since a task can get complicated there may be a situation where each thread in the simulation needs it's own instance of a task because of shared resources. It's always best to have each thread working on their own copy of a resource. The SurfaceMap contains a method that will take a TaskFactory and produce a task for each thread.
+Since a task can get complicated there may be a situation where each thread in the simulation needs it's own instance of a task because of shared resources. It's always best to have each thread working on their own copy of a resource. The SurfaceMap contains a method that will take a TaskFactory and produce a task for each thread. This method is called ```produceTasks(TaskFactory factory)```.
 
 The code snippet below shows how each thread will need it's own instance of the GeologicalUpdate task because of the delay object inside it. You can wrap the task inside a factory and have the factory return a new instance of the task each time the ```buildTask``` method is called.
 ```Java
