@@ -24,3 +24,71 @@ Another good tip, you shouldn't be loading your CPUs with more than 2 threads fo
 Each SurfaceThread is given a set of Tasks to perform on the surface or just in general. A Task is an interface that contains two methods, ```perform(x, y)``` and ```check()```. ```perform(x, y)``` is called for each cell on the map. ```check()``` is called before performing an update to the surface. If check() returns false then perform is skipped for that current simulation frame.
 
 Adding tasks is easy. The Surface object allows you to add general tasks that it will run and tasks that can be added to all the threads. ```addTaskstoThreads``` is best if the task works on the surface. ```addTask``` on Surface is a general task that the SurfaceThreads don't run.
+
+#### TaskAdapter
+Some tasks are simple enough where you don't need the check method. The TaskAdapter only requires you implement the perform method. The adapter will always return true when the check method is called. This simplifies and shortens code for simple tasks.
+
+##### Reverse update Task
+Sometimes the perform method isn't desired, if this is the case then the check method can always return false but before returning and can do something.
+
+The code snippet below shows that this task will be added to the SurfaceMap thread rather than each SurfaceThread because it isn't wrapped in a Factory, but the check method performs all the updates and the perform method is skipped all together.
+
+```Java
+private class HeatMantel implements Task {
+
+    private Delay mantelHeatingDelay;
+
+    public HeatMantel() {
+        mantelHeatingDelay = new Delay(125);
+    }
+
+    @Override
+    public void perform(int x, int y) {}
+
+    @Override
+    public boolean check() {
+        if (mantelHeatingDelay.check()){
+            if (!suppressMantelHeating) {
+                heatMantel();
+            }
+        }
+        return false;
+    }
+
+}
+```
+
+#### TaskFactory
+Since a task can get complicated there may be a situation where each thread in the simulation needs it's own instance of a task because of shared resources. It's always best to have each thread working on their own copy of a resource. The SurfaceMap contains a method that will take a TaskFactory and produce a task for each thread.
+
+The code snippet below shows how each thread will need it's own instance of the GeologicalUpdate task because of the delay object inside it. You can wrap the task inside a factory and have the factory return a new instance of the task each time the ```buildTask``` method is called.
+```Java
+private class GeologicalUpdateFactory implements TaskFactory {
+
+    @Override
+    public Task buildTask() {
+        return new GeologicalUpdate();
+    }
+
+    private class GeologicalUpdate implements Task {
+
+        private Delay geologicDelay;
+
+        public GeologicalUpdate() {
+            geologicDelay = new Delay(15);
+        }
+
+        @Override
+        public void perform(int x, int y) {
+            updateGeology(x, y);
+        }
+
+        @Override
+        public boolean check() {
+            return geologicDelay.check();
+        }
+    }
+}
+```
+
+Factories are only useful when each thread needs it's own instance to work with to avoid sharing resources in a Task.
