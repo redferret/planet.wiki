@@ -89,6 +89,10 @@ private class GeologicalUpdateFactory implements TaskFactory {
         }
     }
 }
+
+...
+
+produceTasks(new GeologicalUpdateFactory());
 ```
 
 Factories are only useful when each thread needs it's own instance to work with to avoid sharing resources in a Task.
