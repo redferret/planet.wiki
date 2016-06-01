@@ -27,6 +27,15 @@ The Surface object allows you to add general tasks that it will run and tasks th
 
 #### TaskAdapter
 Some tasks are simple enough where you don't need the ```check()``` method. The TaskAdapter only requires you implement the ```perform(x, y)``` method. The adapter will always return true when the ```check()```method is called. This simplifies and shortens code for simple tasks.
+The code sample below shows how the adapter can simplify less complicated tasks.
+```Java
+private class RockFormation extends TaskAdapter {
+    @Override
+    public void perform(int x, int y) {
+        updateRockFormation(x, y);
+    }
+}
+```
 
 ##### Alternate update Task
 Sometimes the ```perform(x, y)``` method isn't desired, if this is the case then the ```check()``` method can always return false but before returning the ```check()``` method can do something.
