@@ -23,7 +23,7 @@ Another good tip, you shouldn't be loading your CPUs with more than 2 threads fo
 ####Tasks
 Each SurfaceThread is given a set of Tasks to perform on the surface or just in general. A Task is an interface that contains two methods, ```perform(x, y)``` and ```check()```. ```perform(x, y)``` is called for each cell on the map. ```check()``` is called before performing an update to the surface. If check() returns false then perform is skipped for that current simulation frame.
 
-Adding tasks is easy. The Surface object allows you to add general tasks that it will run and tasks that can be added to all the threads. ```addTaskstoThreads``` is best if the task works on the surface. ```addTask``` on Surface is a general task that the SurfaceThreads don't run.
+The Surface object allows you to add general tasks that it will run and tasks that can be added to all the threads. ```addTaskstoThreads``` is best if the task works on the surface. ```addTask``` on Surface is a general task that the SurfaceThreads don't run.
 
 #### TaskAdapter
 Some tasks are simple enough where you don't need the check method. The TaskAdapter only requires you implement the perform method. The adapter will always return true when the check method is called. This simplifies and shortens code for simple tasks.
