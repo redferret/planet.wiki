@@ -26,12 +26,12 @@ Each SurfaceThread is given a set of Tasks to perform on the surface or just in 
 The Surface object allows you to add general tasks that it will run and tasks that can be added to all the threads. ```addTaskstoThreads``` is best if the task works on the surface. ```addTask``` on Surface is a general task that the SurfaceThreads don't run.
 
 #### TaskAdapter
-Some tasks are simple enough where you don't need the check method. The TaskAdapter only requires you implement the perform method. The adapter will always return true when the check method is called. This simplifies and shortens code for simple tasks.
+Some tasks are simple enough where you don't need the ```check()``` method. The TaskAdapter only requires you implement the ```perform(x, y)``` method. The adapter will always return true when the ```check()```method is called. This simplifies and shortens code for simple tasks.
 
-##### Reverse update Task
-Sometimes the perform method isn't desired, if this is the case then the check method can always return false but before returning and can do something.
+##### Alternate update Task
+Sometimes the ```perform(x, y)``` method isn't desired, if this is the case then the ```check()``` method can always return false but before returning the ```check()``` method can do something.
 
-The code snippet below shows that this task will be added to the SurfaceMap thread rather than each SurfaceThread because it isn't wrapped in a Factory, but the check method performs all the updates and the perform method is skipped all together.
+The code snippet below shows a task will be added to the SurfaceMap thread rather than each SurfaceThread because it isn't wrapped in a Factory but the ```check()``` method performs all the updates and the ```perform(x, y)``` method is skipped all together.
 
 ```Java
 private class HeatMantel implements Task {
