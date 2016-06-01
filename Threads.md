@@ -37,7 +37,7 @@ private class RockFormation extends TaskAdapter {
 }
 ```
 
-##### Alternate update Task
+##### Alternate use of ```check()```
 Sometimes the ```perform(x, y)``` method isn't desired, if this is the case then the ```check()``` method can always return false but before returning the ```check()``` method can do something.
 
 The code snippet below shows a task will be added to the SurfaceMap thread rather than each SurfaceThread because it isn't wrapped in a Factory but the ```check()``` method performs all the updates and the ```perform(x, y)``` method is skipped all together.
