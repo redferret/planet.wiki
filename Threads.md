@@ -37,13 +37,13 @@ private class RockFormation extends TaskAdapter {
 }
 ```
 
-##### Alternate use of ```check()```
-Sometimes the ```perform(x, y)``` method isn't desired, if this is the case then the ```check()``` method can always return false but before returning the ```check()``` method can do something.
+##### BasicTask
+Sometimes the ```perform(x, y)``` method isn't desired, if this is the case then the BasicTask class would be better.
 
-The code snippet below shows a task will be added to the SurfaceMap thread rather than each SurfaceThread because it isn't wrapped in a Factory but the ```check()``` method performs all the updates and the ```perform(x, y)``` method is skipped all together.
+The code snippet below shows a task will be added to the SurfaceMap thread rather than each SurfaceThreads.
 
 ```Java
-private class HeatMantel implements Task {
+private class HeatMantel extends BasicTask {
 
     private Delay mantelHeatingDelay;
 
@@ -52,16 +52,12 @@ private class HeatMantel implements Task {
     }
 
     @Override
-    public void perform(int x, int y) {}
-
-    @Override
-    public boolean check() {
+    public void perform() {
         if (mantelHeatingDelay.check()){
             if (!suppressMantelHeating) {
                 heatMantel();
             }
         }
-        return false;
     }
 
 }
