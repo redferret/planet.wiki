@@ -12,6 +12,8 @@ The simulation's units are still pretty arbitrary but right now all the units ar
  * The Base of each cell is in square meters
 
 #### Basic Layout
+The simulation has surfaces like Geosphere and Biosphere that all extend each other and ultimately the Surface which extends the SurfaceMap data structure that contains the actual data.
+This helps organize code and also organize Tasks that will work on the Surface. Each Task is nested as an inner member class so that each thread will contain it's own resources like delays or other data that shouldn't be shared between other threads, otherwise Atomics needs to be used.
 
 ##### BasicPlanet
 
