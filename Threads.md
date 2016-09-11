@@ -103,5 +103,27 @@ produceTasks(new GeologicalUpdateFactory());
 Factories are only useful when each thread needs it's own instance to work with to avoid sharing resources in a Task.
 The surface that each thread works on is technically a shared resource but the Map is a ConcurrentHashMap and it is designed to have a N number of threads accessing it at one time... unlike the Hashtable, where only one thread at a time can access it's elements. This allows the surface to remain a single object and create a nice blend between their borders (if you look close enough over time you will see the borders still but it's hard to actually notice them at first). These borders still create some contingencies between each thread accessing the map's elements at the same time but they are well managed by the data structure and doesn't actually impede on the performance of the simulation.
 
+#### CompoundTask
+The CompoundTask is another type of task that nests more than one subtask. This may be required if a particular task is more advanced and needs multiple layers of functionality.
+```Java
+    private class MetamorphicAndMeltingFactory implements TaskFactory {
+
+        @Override
+        public Task buildTask() {
+            return new ChangeRockSubTasks();
+        }
+
+        private class ChangeRockSubTasks extends CompoundTask {
+
+            public ChangeRockSubTasks() {
+                addSubTask(new MeltSubTask());
+                addSubTask(new MetaRockSubTask());
+            }
+            ...
+        }
+        ...
+```
+
+
 #### Task Terminology
-There are different kinds of tasks that can be created, right now there are three types of tasks and each should be considered when running multiple tasks on the engine. Hard-tasks are tasks that work on the surface with no delay in between simulation frames. The TaskAdapter is an example of a hard-task. A Soft-task is one that has delay and even conditions that limit the amount of processing to at least 50% - 75% of a hard-task. Lastly there is the BasicTask which doesn't work on the surface and there would be Hard-basic-task and soft-basic-task as well depending on how much they need to process. This is purely to distinguish different tasks and to also determine if you're overloading the engine with stuff to do.
+There are different kinds of tasks that can be created, right now there are four types of tasks and each should be considered when running multiple tasks on the engine. Hard-tasks are tasks that work on the surface with no delay in between simulation frames. The TaskAdapter is an example of a hard-task. A Soft-task is one that has delay and even conditions that limit the amount of processing to at least 50% - 75% of a hard-task. Lastly there is the BasicTask which doesn't work on the surface and there would be Hard-basic-task and soft-basic-task as well depending on how much they need to process. This is purely to distinguish different tasks and to also determine if you're overloading the engine with stuff to do.
