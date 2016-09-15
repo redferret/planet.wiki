@@ -129,7 +129,7 @@ The CompoundTask is another type of task that nests more than one subtask. This 
 It's very important to know that if the surface is being worked on by multiple threads some cells will be accessed by more than one thread. There have been major updates to the system recently to be able to lock a resource (cell) for a thread and then the thread would release the resource once it was done using it.
 The code snippet below shows the basics of resource sharing with multiple threads.
 
-Java```
+```Java
 public void depositSediment(int x, int y) {
     PlanetCell cell = waitForCellAt(x, y);
     formSedimentaryRock(cell);
@@ -138,7 +138,7 @@ public void depositSediment(int x, int y) {
 ```
 The calling thread will wait for a cell at the given location (x, y). Once the cell is obtained the calling thread can work on that cell then release the resource to other threads. This is like someone going and checking out a book from the library. However this causes obvious problems especially around borders of each thread on the map. Code must be written correctly to avoid starvation. There are ways to avoid it by simply calling the old method ```getCellAt(x, y)``` however this won't wait for a cell, instead the method will immediately return null if the resource is currently locked. 
 The code snippet below shows how this is done by checking if the cell returned is null.
-Java```
+```Java
 CellType cell = getCellAt(x, y);
 List<Integer[]> tempData = new ArrayList<>();
 if (cell != null) {
@@ -161,7 +161,7 @@ Both threads 1 and 2 were in a deadlock because they both had a resource the oth
 This is a classic example of deadlock and this kind of deadlock can get very messy if code isn't correctly written.
 
 Below is the code that caused the above deadlock.
-Java```
+```Java
 public void getLowestCells(PlanetCell from, List<Point> lowestList, int max) {
     int tx, ty, mx, my;
     int x = from.getX(), y = from.getY();
