@@ -196,4 +196,4 @@ public void getLowestCells(PlanetCell from, List<Point> lowestList, int max) {
 }
 ```
 
-The two lines commented out is forcing the deadlock to happen but because of this the resource _from_ isn't released and the thread owning that resource wants more resources but on the borders of each thread's section on the map this _will_ cause deadlock 100% of the time. It's obvious to release a resource if it isn't being used. In the above code it's apparent that we aren't working on the resource _from_ so we release it then regain ownership afterwards.
+The two lines commented out is forcing the deadlock to happen and because of this the resource _from_ isn't released and the thread owning that resource wants more resources but on the borders of each thread's section on the map this _will_ cause deadlock 100% of the time. It's obvious to release a resource if it isn't being used. In the above code it's apparent that we aren't working on the resource _from_ so we release it then regain ownership afterwards.
