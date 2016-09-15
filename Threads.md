@@ -125,5 +125,73 @@ The CompoundTask is another type of task that nests more than one subtask. This 
 ```
 
 
-#### Task Terminology
-There are different kinds of tasks that can be created, right now there are four types of tasks and each should be considered when running multiple tasks on the engine. Hard-tasks are tasks that work on the surface with no delay in between simulation frames. The TaskAdapter is an example of a hard-task. A Soft-task is one that has delay and even conditions that limit the amount of processing to at least 50% - 75% of a hard-task. Lastly there is the BasicTask which doesn't work on the surface and there would be Hard-basic-task and soft-basic-task as well depending on how much they need to process. This is purely to distinguish different tasks and to also determine if you're overloading the engine with stuff to do.
+###Shared Resources
+It's very important to know that if the surface is being worked on by multiple threads some cells will be accessed by more than one thread. There have been major updates to the system recently to be able to lock a resource (cell) for a thread and then the thread would release the resource once it was done using it.
+The code snippet below shows the basics of resource sharing with multiple threads.
+
+Java```
+public void depositSediment(int x, int y) {
+    PlanetCell cell = waitForCellAt(x, y);
+    formSedimentaryRock(cell);
+    release(cell);
+}
+```
+The calling thread will wait for a cell at the given location (x, y). Once the cell is obtained the calling thread can work on that cell then release the resource to other threads. This is like someone going and checking out a book from the library. However this causes obvious problems especially around borders of each thread on the map. Code must be written correctly to avoid starvation. There are ways to avoid it by simply calling the old method ```getCellAt(x, y)``` however this won't wait for a cell, instead the method will immediately return null if the resource is currently locked. 
+The code snippet below shows how this is done by checking if the cell returned is null.
+Java```
+CellType cell = getCellAt(x, y);
+List<Integer[]> tempData = new ArrayList<>();
+if (cell != null) {
+    tempData = cell.render(data);
+    release(cell);
+}
+```
+Anytime a cell is given to a thread that thread has to release it otherwise starvation will occur. At the moment a RuntimeException is generated if a thread(s) are waiting for a resource longer than 10 seconds.
+
+Below is some example output when two threads starve each other when resources are not properly checked out.
+```
+Sep 15, 2016 9:49:42 AM engine.util.concurrent.AtomicData waitForData
+SEVERE: Starvation occurred on thread pool-1-thread-1 for resource [64, 1],
+ current owner of resource is pool-1-thread-2
+Sep 15, 2016 9:49:42 AM engine.util.concurrent.AtomicData waitForData
+SEVERE: Starvation occurred on thread pool-1-thread-2 for resource [63, 0],
+ current owner of resource is pool-1-thread-1
+```
+Both threads 1 and 2 were in a deadlock because they both had a resource the other one wanted. Thread-1 owned resource [63,0] and wanted to obtain resource [64,1] but Thread-2 had ownership of [64,1] and Thread-2 also wanted [63,0]. 
+This is a classic example of deadlock and this kind of deadlock can get very messy if code isn't correctly written.
+
+Below is the code that caused the above deadlock.
+Java```
+public void getLowestCells(PlanetCell from, List<Point> lowestList, int max) {
+    int tx, ty, mx, my;
+    int x = from.getX(), y = from.getY();
+    float geoHeight = from.getHeightWithoutOceans();
+    int xl = DIR_X_INDEX.length;
+    PlanetCell selectedCell;
+
+    //release(from);
+    for (int s = 0; s < xl; s++) {
+
+        tx = x + DIR_X_INDEX[s];
+        ty = y + DIR_Y_INDEX[s];
+
+        // Check the boundaries
+        mx = checkBounds(tx, getGridWidth());
+        my = checkBounds(ty, getGridWidth());
+
+        selectedCell = waitForCellAt(mx, my);
+
+        if (selectedCell.getHeightWithoutOceans() < geoHeight) {
+            if (lowestList.size() < max) {
+                Point p = selectedCell.getPosition();
+                lowestList.add(p);
+            } else {
+                release(selectedCell);
+                break;
+            }
+        } 
+        release(selectedCell);
+    }
+    //waitForCell(from);
+}
+```
