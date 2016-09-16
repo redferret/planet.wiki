@@ -197,3 +197,54 @@ public void getLowestCells(PlanetCell from, List<Point> lowestList, int max) {
 ```
 
 The two lines commented out is forcing the deadlock to happen and because of this the resource _from_ isn't released and the thread owning that resource wants more resources but on the borders of each thread's section on the map this _will_ cause deadlock 100% of the time. It's obvious to release a resource if it isn't being used. In the above code it's apparent that we aren't working on the resource _from_ so we release it then regain ownership afterwards.
+
+Alternatively a thread can gain access to more than one resource to work on. This is the easiest when trying to work with multiple resources at once. Constantly waiting and releasing cells is tedious.
+The code below shows an improvement over the above code that gets lowest cells from a selected cell.
+```Java
+public void perform(int x, int y) {
+    Point[] cellPos = getCellIndexesFrom(new Point(x, y));
+    List<PlanetCell> workingCells = waitForCells(cellPos); // (A)
+    int numCells = workingCells.size();
+    PlanetCell spreadFrom = workingCells.get(numCells - 1);
+
+    List<PlanetCell> lowestList = new ArrayList<>();
+    getLowestCells(lowestList, workingCells); // (B)
+    spread(lowestList, spreadFrom);
+
+    release(workingCells.toArray(new PlanetCell[numCells]));
+}
+...
+public void getLowestCells(List<PlanetCell> lowest, List<PlanetCell> cells){
+    PlanetCell center = cells.get(cells.size() - 1);
+    float geoHeight = center.getHeightWithoutOceans();
+    for (int i = 0; i < cells.size() - 1; i++){
+        PlanetCell cell = cells.get(i);
+        if (cell.getHeightWithoutOceans() < geoHeight){
+            lowest.add(cell);
+        }
+    }
+}
+
+public Point[] getCellIndexesFrom(Point from){
+    int tx, ty, mx, my;
+    int x = from.getX(), y = from.getY();
+    int xl = DIR_X_INDEX.length;
+    Point[] points = new Point[xl+1];
+    for (int s = 0; s < xl; s++) {
+
+        tx = x + DIR_X_INDEX[s];
+        ty = y + DIR_Y_INDEX[s];
+
+        // Check the boundaries
+        mx = checkBounds(tx, getGridWidth());
+        my = checkBounds(ty, getGridWidth());
+
+        Point p = new Point(mx, my);
+        points[s] = p;
+    }
+    points[xl] = from;
+    return points;
+}
+```
+
+The code above is a bit hard to swallow at first but (A) we get the list of cells after calling ```getCellIndexesFrom()``` which doesn't access any resources it just collects the points of interest and adds the center cell to the end of the list (The _from_ cell needs to be added to the list so that the resource can be locked too) then we use this list of points to _reserve_ those cells for our working thread. After we get the list of cells we perform our work on them then release all the cells. (B) we perform the actual algorithm for getting the lowest cells from our center cell and notice we don't need to worry about constantly needing to wait and release cells. 
