@@ -1,3 +1,5 @@
+----The TestWorld isn't working as it should at the moment----
+
 ###TestWorld
 The TestWorld is a simple world that will have a very volcanic surface. The test world is a basic world that tests volcanoes and erosion due to rain. 
 
