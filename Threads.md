@@ -101,7 +101,7 @@ produceTasks(new GeologicalUpdateFactory());
 ```
 
 Factories are only useful when each thread needs it's own instance to work with to avoid sharing resources in a Task.
-The surface that each thread works on is technically a shared resource but the Map is a ConcurrentHashMap and it is designed to have a N number of threads accessing it at one time... unlike the Hashtable, where only one thread at a time can access it's elements. This allows the surface to remain a single object and create a nice blend between their borders (if you look close enough over time you will see the borders still but it's hard to actually notice them at first). These borders still create some contingencies between each thread accessing the map's elements at the same time but they are well managed by the data structure and doesn't actually impede on the performance of the simulation.
+The surface that each thread works on is technically a shared resource but the Map is a ConcurrentHashMap and it is designed to have a N number of threads accessing it at one time... unlike the Hashtable, where only one thread at a time can access it's elements.
 
 #### CompoundTask
 The CompoundTask is another type of task that nests more than one subtask. This may be required if a particular task is more advanced and needs multiple layers of functionality.
