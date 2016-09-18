@@ -2,9 +2,11 @@
 
 This home page will be used to describe any changes pending on the wiki itself as newer versions of the project are released. 
 
-Keep in mind this wiki is still being added onto. 
+Keep in mind this wiki is still being added onto and changed as the framework develops. 
 
-The simulation is very new therefore not many features are available yet and the visual model of the planet isn't fully implemented. 
+The simulation is very new therefore not many features are available yet and the visual model of the planet isn't fully implemented and very raw. 
+
+Finally, you don't need to use Netbeans, Eclipse works just fine too. Just pull in the repository as you normally would with git repos.
 
 Start here -> [Getting Started](https://github.com/redferret/planet/wiki/Getting-Started)
 
