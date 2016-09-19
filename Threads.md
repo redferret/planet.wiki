@@ -21,7 +21,7 @@ Another good tip, you shouldn't be loading your CPUs with more than 2 threads fo
 ```A good size chunk for each thread can range from 256x256 - 512x512 but 512 is pushing it. This all depends on the computer the simulation is running on as well and these measurements are based on the current version 1.1 where only the hydrosphere and geosphere are being updated with no significant geological events occur. Just the movement of water and lava and sediment compaction to form new rock.```
 
 ####Tasks
-Each SurfaceThread is given a set of Tasks to perform on the surface or just in general. A Task is an interface that contains two methods, ```perform(x, y)``` and ```check()```. ```perform(x, y)``` is called for each cell on the map. ```check()``` is called before performing an update to the surface. If check() returns false then perform is skipped for that current simulation frame.
+Each SurfaceThread is given a set of Tasks to perform on the surface. A Task is a class that contains two primary methods, ```perform(x, y)``` and ```check()```. ```perform(x, y)``` is called for each cell on the map. ```check()``` is called before performing an update to the surface. If check() returns false then perform is skipped for that current simulation frame. Also a ```construct()``` method is called when a Task is added to a TaskManager. This is done by the framework. 
 
 The Surface object allows you to add general tasks that it will run and tasks that can be added to all the threads. ```addTaskstoThreads``` is best if the task works on the surface. ```addTask``` on Surface is a general task that the SurfaceThreads don't run.
 
@@ -47,7 +47,7 @@ private class HeatMantel extends BasicTask {
 
     private Delay mantelHeatingDelay;
 
-    public HeatMantel() {
+    public void construct() {
         mantelHeatingDelay = new Delay(125);
     }
 
@@ -79,7 +79,7 @@ private class GeologicalUpdateFactory implements TaskFactory {
 
         private Delay geologicDelay;
 
-        public GeologicalUpdate() {
+        public void construct() {
             geologicDelay = new Delay(15);
         }
 
@@ -115,7 +115,7 @@ The CompoundTask is another type of task that nests more than one subtask. This 
 
         private class ChangeRockSubTasks extends CompoundTask {
 
-            public ChangeRockSubTasks() {
+            public void construct() {
                 addSubTask(new MeltSubTask());
                 addSubTask(new MetaRockSubTask());
             }
@@ -136,10 +136,12 @@ public void depositSediment(int x, int y) {
     release(cell);
 }
 ```
-The calling thread will wait for a cell at the given location (x, y). Once the cell is obtained the calling thread can work on that cell then release the resource to other threads. This is like someone going and checking out a book from the library. However this causes obvious problems especially around borders of each thread on the map. Code must be written correctly to avoid starvation. There are ways to avoid it by simply calling the old method ```getCellAt(x, y)``` however this won't wait for a cell, instead the method will immediately return null if the resource is currently locked. 
-The code snippet below shows how this is done by checking if the cell returned is null.
+The calling thread will wait for a cell at the given location (x, y). Once the cell is obtained the calling thread can work on that cell then release the resource to other threads. This is like someone going and checking out a book from the library. However this causes obvious problems especially around borders of each thread on the map. Code must be written correctly to avoid starvation. 
+The old method ```getCellAt(x, y)``` can also be invoked, however, this won't cause the calling thread to wait for a cell, instead the method will immediately return null if the resource is currently locked. 
+The code snippet below shows how this is done by checking if the cell returned is null. This code returns data about a cell and renders to the frame. The frame caches what it draw last so it is ok if the current cell is not available for any pass over a cell.
+
 ```Java
-CellType cell = getCellAt(x, y);
+CellType cell = getCellAt(x, y);// Get a resource if it is available
 List<Integer[]> tempData = new ArrayList<>();
 if (cell != null) {
     tempData = cell.render(data);
