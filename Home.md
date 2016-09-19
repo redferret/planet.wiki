@@ -6,6 +6,8 @@ Keep in mind this wiki is still being added onto and changed as the framework de
 
 The simulation is very new therefore not many features are available yet and the visual model of the planet isn't fully implemented and very raw. 
 
+Also any code in the package 'worlds' is mostly just stress testing code to test the framework the actual simulation will be built on.
+
 Finally, you don't need to use Netbeans, Eclipse works just fine too. Just pull in the repository as you normally would with git repos.
 
 Start here -> [Getting Started](https://github.com/redferret/planet/wiki/Getting-Started)
