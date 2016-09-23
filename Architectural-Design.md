@@ -4,7 +4,7 @@ The simulation is built on the SurfaceMap which wraps several key elements, the 
 A Surface extends the SurfaceMap to organize a low-level abstraction of the planet's surface. A Surface extension would be the Geosphere, Hydrosphere, etc. Inside of these extensions are task factories that will wrap an extended class called *Task where * is the name of the task. A simple example is shown below.
 
 Inside the Geosphere:
-Java```
+```Java
 private class GeologicalUpdateFactory implements TaskFactory {
 
     @Override
@@ -49,7 +49,7 @@ private class GeologicalUpdateFactory implements TaskFactory {
 
 The actual Task, GeologicalUpdateTask, is another file to help keep code short and readable. 
 
-Java```
+```Java
 public abstract class GeologicalUpdateTask extends Task {
 
     private Geosphere geosphereRef;
