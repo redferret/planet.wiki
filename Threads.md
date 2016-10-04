@@ -213,7 +213,7 @@ public void perform(int x, int y) {
     getLowestCells(lowestList, workingCells); // (B)
     spread(lowestList, spreadFrom);
 
-    release(workingCells.toArray(new PlanetCell[numCells]));
+    release(workingCells);
 }
 ...
 public void getLowestCells(List<PlanetCell> lowest, List<PlanetCell> cells){
