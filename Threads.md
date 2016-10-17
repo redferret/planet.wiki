@@ -250,3 +250,5 @@ public Point[] getCellIndexesFrom(Point from){
 ```
 
 The code above is a bit hard to swallow at first but (A) we get the list of cells after calling ```getCellIndexesFrom()``` which doesn't access any resources it just collects the points of interest and adds the center cell to the end of the list (The _from_ cell needs to be added to the list so that the resource can be locked too) then we use this list of points to _reserve_ those cells for our working thread. After we get the list of cells we perform our work on them then release all the cells. (B) we perform the actual algorithm for getting the lowest cells from our center cell and notice we don't need to worry about constantly waiting and releasing cells individually. 
+
+It is possible that a cell in the list we wish to checkout is reserved but it will eventually be given up after it's been worked on. This will queue up the threads correctly as a first-come first-served basis.
