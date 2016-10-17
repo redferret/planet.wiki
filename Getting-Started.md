@@ -72,7 +72,7 @@ testWorld.play(); // Start the simulation (d)
 (d) - Nothing will happen unless the simulation is started.
 
 ### Design of engine
-The Planet Engine is a simple data structure called a ```SurfaceMap``` that wraps a Map data structure instantiated as a ConcurrentHashMap for multithreaded capabilities. The SurfaceMap is itself an MThread that can run it's own set of tasks and contains a set of SurfaceThreads that work on the Map. Contained in a Map is a Cell that is very generic and contains only an X and Y coordinate to make it's place on the map. Although the hash map being used is mapped with an Integer index. This index maps to an X and Y value and visa versa using the equations i = x + (w * y), x = i % w, and y = i / w where w is the width of both sides of the map. 
+The Planet Engine is a simple data structure called a ```SurfaceMap``` that wraps a Map data structure instantiated as a ConcurrentHashMap for multithreaded capabilities. The SurfaceMap is itself a TaskRunner that can run it's own set of tasks and contains a set of SurfaceThreads that work on the Map. Contained in a Map is a Cell that is very generic and contains only an X and Y coordinate to make it's place on the map. Although the hash map being used is mapped with an Integer index. This index maps to an X and Y value and visa versa using the equations i = x + (w * y), x = i % w, and y = i / w where w is the width of both sides of the map. 
 
 The BioCell is a more complex cell because it contains a simplified SurfaceMap<BioNode>. Each map is small and only contains 9 cells but this expands the surface 3 times for greater resolution.
 
