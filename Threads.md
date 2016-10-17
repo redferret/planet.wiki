@@ -148,7 +148,7 @@ if (cell != null) {
     release(cell);
 }
 ```
-Anytime a cell is given to a thread that thread has to release it otherwise starvation will occur. At the moment a RuntimeException is generated if a thread(s) are waiting for a resource longer than 10 seconds.
+Anytime a cell is given to a thread that thread has to release it otherwise starvation will occur. A SurfaceThreadStarvationException is generated if a thread(s) are waiting for a resource longer than 10 seconds.
 
 Below is some example output when two threads starve each other when resources are not properly checked out.
 ```
