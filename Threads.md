@@ -164,7 +164,7 @@ This is a classic example of deadlock and this kind of deadlock can get very mes
 
 Below is the code that caused the above deadlock.
 ```Java
-public void getLowestCells(PlanetCell from, List<Point> lowestList, int max) {
+public void getLowestCells(PlanetCell from, List<PVector> lowestList, int max) {
     int tx, ty, mx, my;
     int x = from.getX(), y = from.getY();
     float geoHeight = from.getHeightWithoutOceans();
@@ -185,7 +185,7 @@ public void getLowestCells(PlanetCell from, List<Point> lowestList, int max) {
 
         if (selectedCell.getHeightWithoutOceans() < geoHeight) {
             if (lowestList.size() < max) {
-                Point p = selectedCell.getPosition();
+                PVector p = selectedCell.getPosition();
                 lowestList.add(p);
             } else {
                 release(selectedCell);
@@ -204,7 +204,7 @@ Alternatively a thread can gain access to more than one resource to work on. Thi
 The code below shows an improvement over the above code that gets lowest cells from a selected cell.
 ```Java
 public void perform(int x, int y) {
-    Point[] cellPos = getCellIndexesFrom(new Point(x, y));
+    PVector[] cellPos = getCellIndexesFrom(new PVector(x, y));
     List<PlanetCell> workingCells = waitForCells(cellPos); // (A)
     int numCells = workingCells.size();
     PlanetCell spreadFrom = workingCells.get(numCells - 1);
@@ -227,11 +227,11 @@ public void getLowestCells(List<PlanetCell> lowest, List<PlanetCell> cells){
     }
 }
 
-public Point[] getCellIndexesFrom(Point from){
+public PVector[] getCellIndexesFrom(PVector from){
     int tx, ty, mx, my;
     int x = from.getX(), y = from.getY();
     int xl = DIR_X_INDEX.length;
-    Point[] points = new Point[xl+1];
+    PVector[] points = new PVector[xl+1];
     for (int s = 0; s < xl; s++) {
 
         tx = x + DIR_X_INDEX[s];
@@ -241,7 +241,7 @@ public Point[] getCellIndexesFrom(Point from){
         mx = checkBounds(tx, getGridWidth());
         my = checkBounds(ty, getGridWidth());
 
-        Point p = new Point(mx, my);
+        PVector p = new PVector(mx, my);
         points[s] = p;
     }
     points[xl] = from;
