@@ -94,3 +94,6 @@ When the task is performed the high level class ```GeosphereUpdate``` will grab 
 
 This is the required structure for the simulation. Very simple tasks may not need a separate file but it won't hurt to follow the required layout for the framework for each Surface extension.
 
+
+Factories are named *Factory, the resources they produce are *Resource which extend a *Task. * = some word
+For instance EvaporateTask -> EvaporateResource -> EvaporateFactory
