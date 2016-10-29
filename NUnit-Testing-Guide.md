@@ -16,7 +16,7 @@ NUnit offers many different kinds of attributes for marking test methods and cla
 
 
 ### Best Practices
-1. Code groupings - According to Microsoft, a unit test should be split up in to three main categories. These are arrange, act, and assert.
+According to Microsoft, a unit test should be split up in to three main categories. These are arrange, act, and assert. Most unit tests should be short and easy to read and understand. Comments are usually not needed because the test itself should be descriptive through it's code.
 
 1. Arrange – This is where you declare any of the variables that will be needed throughout the testing of each method. Everything but the method we’re testing should be set in this category.
 
@@ -30,17 +30,50 @@ NUnit offers many different kinds of attributes for marking test methods and cla
         {
             [TestCase(10, 20, 30)]
             [TestCase(-5, 15, 10)]
-            public void Add_PositiveNumbers(int a, int b, int expected)
+            public void AddNumbersTest(int a, int b, int expected)
             {
                 //Arrange
                 MathHelper helper = new MathHelper();
 
                 //Act
-                int result = helper.Add(a, b, expected);
+                int result = helper.Add(a, b);
 
                 //Assert
-                Assert.That(result, Is.EqualTo(expected);
+                Assert.That(result, Is.EqualTo(expected));
+            }
+
+            // Not ideal for this kind of test, multiple assertions
+            [Test]
+            public void AddNumbersTest()
+            {
+                
+                MathHelper helper = new MathHelper();
+
+                int result = helper.Add(10, 20);
+                Assert.That(result, Is.EqualTo(30));
+
+                result = helper.Add(15, -10);
+                Assert.That(result, Is.EqualTo(5));
+            }
+
+            // Not ideal, multiple test methods with unnecessary test names would be needed
+            [Test]
+            public void AddPositiveNumbers(){
+                MathHelper helper = new MathHelper();
+
+                int result = helper.Add(10, 20);
+                Assert.That(result, Is.EqualTo(30));
+            }
+            [Test]
+            public void AddNegativeNumbers(){
+                MathHelper helper = new MathHelper();
+
+                int result = helper.Add(-10, -20);
+                Assert.That(result, Is.EqualTo(-30));
             }
 }
 
 ```
+
+The above example is ideal to what Dr. Beaty and Dollard said when it comes to testing arguments. A test method can be written generically and then test cases with data can be easily passed in without having to write up multiple test methods for different kinds of data or writing a very long test method with many types of data and assertions.
+
