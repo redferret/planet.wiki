@@ -75,7 +75,7 @@ According to Microsoft, a unit test should be split up in to three main categori
 
 ```
 
-The above example is ideal to what Dr. Beaty and Dollard said when it comes to testing arguments. A test method can be written generically and then test cases with data can be easily passed in without having to write up multiple test methods for different kinds of data or writing a very long test method with many types of data and assertions.
+The above example is ideal to what Dr. Beaty and Dr. Dollard said when it comes to testing arguments. A test method can be written generically and then test cases with data can be easily passed in without having to write up multiple test methods for different kinds of data or writing a very long test method with many types of data and assertions.
 
 
 
