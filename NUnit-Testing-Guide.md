@@ -77,3 +77,17 @@ According to Microsoft, a unit test should be split up in to three main categori
 
 The above example is ideal to what Dr. Beaty and Dollard said when it comes to testing arguments. A test method can be written generically and then test cases with data can be easily passed in without having to write up multiple test methods for different kinds of data or writing a very long test method with many types of data and assertions.
 
+
+
+### Naming conventions
+When a large group is working on a project, it is always a good idea to use universal naming conventions. This does not only apply to the code itself, but to the names of the classes and functions as well.
+
+1. Methods
+⋅⋅1/ Each testing method should be named by giving a brief description of what exactly it is testing for using the “MethodName_Description” format. 
+2. In the above example, the Add method was tested by AddNumbersTest.
+
+3. Classes
+⋅⋅1. The naming convention here is to simply add “Test” to the name of the class which contains the method(s) we are testing. In the previous example, the Add function was part of the MathHelper object, so we named the test class **MathHelperTest**.
+
+c.	Because of this naming convention, we will know exactly what portion of the test either passes or fails without having to expand each individual test case. Without even knowing any code, we would understand exactly what to look at if “Email_HasValidEmailAddress” in the “StudentTest” class failed the unit test.
+
