@@ -10,7 +10,7 @@ Open the Test Adapter by going to the Test menu at the top, select Window, then 
 
 ## NUnit
 
-NUnit offers many different kinds of attributes for marking test methods and classes. The ones that will most likely be focusing on are the `[TestFixture]`, `[Test]`, and `[TestCase(...)]`
+NUnit offers many different kinds of attributes for marking test methods and classes. The ones that we'll most likely be focusing on are the `[TestFixture]`, `[Test]`, and `[TestCase(...)]`
 
 `[TestFixture]` declares a class as a test fixture. All the methods in this class will be invoked if they have the `[Test]` or `[TestCase(...)]` attributes.
 
