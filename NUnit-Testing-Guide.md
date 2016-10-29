@@ -109,3 +109,12 @@ It makes more sense to tag an author in the creation of a test fixture and the t
 ```
 
 Richard was the one who created the test fixture but Joe added the test method later. If both Richard and Joe made the fixture then naturally they would both be in there as well.
+
+
+
+
+### Direct help
+For other problems or questions please email: 
+Richard - rdesilve@msudenver.edu 
+Andrew - abecke11@msudenver.edu 
+Nick - nbeier@msudenver.edu 
