@@ -15,3 +15,23 @@ NUnit offers many different kinds of attributes for marking test methods and cla
 `[TestFixture]` declares a class as a test fixture. All the methods in this class will be invoked if they have the `[Test]` or `[TestCase(...)]` attributes.
 
 ``` C#
+[TestFixture]
+        public class MathHelperTest
+        {
+            [TestCase(10, 20, 30)]
+            [TestCase(-5, 15, 10)]
+            public void Add_PositiveNumbers(int a, int b, int expected)
+            {
+                //Arrange
+                MathHelper helper = new MathHelper();
+
+                //Act
+                int result = helper.Add(a, b, expected);
+
+                //Assert
+                Assert.That(result, Is.EqualTo(expected);
+            }
+
+}
+
+```
