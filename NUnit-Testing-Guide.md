@@ -14,7 +14,6 @@ NUnit offers many different kinds of attributes for marking test methods and cla
 
 `[TestFixture]` declares a class as a test fixture. All the methods in this class will be invoked if they have the `[Test]` or `[TestCase(...)]` attributes.
 
-``` C#
 
 Best Practices
 1.	Code groupings - According to Microsoft, a unit test should be split up in to three main categories. These are arrange, act, and assert.
@@ -25,7 +24,7 @@ b.	Act – This is where the logic happens. All of the pieces that are required 
 
 c.	Assert – This is the test itself. We will assert that the result of the method is supposed to either be equal to, or not equal to, the expected result defined by the user. This will generally only contain one or two lines of code.
 
-
+``` C#
 [TestFixture]
         public class MathHelperTest
         {
