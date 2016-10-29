@@ -114,7 +114,7 @@ Richard was the one who created the test fixture but Joe added the test method l
 
 
 ### Direct help
-For other problems or questions please email: 
+For other problems or questions you can contact the following
 Richard - rdesilve@msudenver.edu 
 Andrew - abecke11@msudenver.edu 
 Nick - nbeier@msudenver.edu 
