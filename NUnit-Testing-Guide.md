@@ -82,12 +82,28 @@ The above example is ideal to what Dr. Beaty and Dollard said when it comes to t
 ### Naming conventions
 When a large group is working on a project, it is always a good idea to use universal naming conventions. This does not only apply to the code itself, but to the names of the classes and functions as well.
 
-1. Methods
-  1. Each testing method should be named by giving a brief description of what exactly it is testing for using the “MethodName_Description” format. 
-2. In the above example, the Add method was tested by AddNumbersTest.
+1. Methods - Each testing method should be named by giving a brief description of what exactly it is testing for using the “MethodName_Description” format. 
 
-3. Classes
-  1. The naming convention here is to simply add “Test” to the name of the class which contains the method(s) we are testing. In the previous example, the Add function was part of the MathHelper object, so we named the test class **MathHelperTest**.
+2. Classes - The naming convention here is to simply add “Test” to the name of the class which contains the method(s) we are testing. In the previous example, the Add function was part of the MathHelper object, so we named the test class **MathHelperTest**.
 
 Because of this naming convention, we will know exactly what portion of the test either passes or fails without having to expand each individual test case. Without even knowing any code, we would understand exactly what to look at if “EmailHasValidEmailAddress” in the “StudentTest” class failed the unit test.
 
+
+
+
+### Authors
+
+It makes more sense to tag an author in the creation of a test fixture and the test methods. Other authors can come in and edit the test fixture by adding a new test method or changing a test method. The `[Author("Joe Doe", "Amanda Doe")] would be ideal for adding multiple authors.
+
+```C#
+[TestFixture]
+    [Author("Richard")]
+    public class Test1
+    {
+        [TestCase(10, 20, 30)]
+        [TestCase(-5, 15, 10)]
+        [Author("Joe")]
+        public void AddNumbersTest(int a, int b, int expected)
+```
+
+Richard was the one who created the test fixture but Joe added the test method later. If both Richard and Joe made the fixture then naturally they both would be in there as well.
