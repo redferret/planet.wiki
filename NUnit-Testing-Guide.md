@@ -26,51 +26,53 @@ According to Microsoft, a unit test should be split up in to three main categori
 
 ``` C#
 [TestFixture]
-        public class MathHelperTest
-        {
-            [TestCase(10, 20, 30)]
-            [TestCase(-5, 15, 10)]
-            public void AddNumbersTest(int a, int b, int expected)
-            {
-                //Arrange
-                MathHelper helper = new MathHelper();
+public class MathHelperTest
+ {
+      [TestCase(10, 20, 30)]
+      [TestCase(-5, 15, 10)]
+      public void AddNumbersTest(int a, int b, int expected)
+      {
+           //Arrange
+           MathHelper helper = new MathHelper();
 
-                //Act
-                int result = helper.Add(a, b);
+           //Act
+           int result = helper.Add(a, b);
 
-                //Assert
-                Assert.That(result, Is.EqualTo(expected));
-            }
+           //Assert
+           Assert.That(result, Is.EqualTo(expected));
+       }
 
-            // Not ideal for this kind of test, multiple assertions
-            [Test]
-            public void AddNumbersTest()
-            {
+       // Not ideal for this kind of test, multiple assertions
+       [Test]
+       public void AddNumbersTest()
+       {
                 
-                MathHelper helper = new MathHelper();
+           MathHelper helper = new MathHelper();
 
-                int result = helper.Add(10, 20);
-                Assert.That(result, Is.EqualTo(30));
+           int result = helper.Add(10, 20);
+           Assert.That(result, Is.EqualTo(30));
 
-                result = helper.Add(15, -10);
-                Assert.That(result, Is.EqualTo(5));
-            }
+           result = helper.Add(15, -10);
+           Assert.That(result, Is.EqualTo(5));
+       }
 
-            // Not ideal, multiple test methods with unnecessary test names would be needed
-            [Test]
-            public void AddPositiveNumbers(){
-                MathHelper helper = new MathHelper();
+       // Not ideal, multiple test methods with unnecessary test names would be needed
+       [Test]
+       public void AddPositiveNumbers()
+       {
+           MathHelper helper = new MathHelper();
 
-                int result = helper.Add(10, 20);
-                Assert.That(result, Is.EqualTo(30));
-            }
-            [Test]
-            public void AddNegativeNumbers(){
-                MathHelper helper = new MathHelper();
+           int result = helper.Add(10, 20);
+           Assert.That(result, Is.EqualTo(30));
+       }
+       [Test]
+       public void AddNegativeNumbers()
+       {
+           MathHelper helper = new MathHelper();
 
-                int result = helper.Add(-10, -20);
-                Assert.That(result, Is.EqualTo(-30));
-            }
+           int result = helper.Add(-10, -20);
+           Assert.That(result, Is.EqualTo(-30));
+       }
 }
 
 ```
