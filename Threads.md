@@ -138,7 +138,7 @@ public void depositSediment(int x, int y) {
 ```
 The calling thread will wait for a cell at the given location (x, y). Once the cell is obtained the calling thread can work on that cell then release the resource to other threads. This is like someone going and checking out a book from the library. However this causes obvious problems especially around borders of each thread on the map. Code must be written correctly to avoid starvation. 
 The old method ```getCellAt(x, y)``` can also be invoked, however, this won't cause the calling thread to wait for a cell, instead the method will immediately return null if the resource is currently locked. 
-The code snippet below shows how this is done by checking if the cell returned is null. This code returns data about a cell and renders to the frame. The frame caches what it draw last so it is ok if the current cell is not available for any pass over a cell.
+The code snippet below shows how this is done by checking if the cell returned is null. This code returns data about a cell and renders to the frame. The frame caches what it drew last so it's ok if the current cell is not available for any pass over a cell during updates.
 
 ```Java
 CellType cell = getCellAt(x, y);// Get a resource if it is available
