@@ -1,7 +1,7 @@
-###Timing Tasks
+### Timing Tasks
 Each task represents something that needs to be done to the surface. When you setup your Surface you need to specify how much time in milliseconds must be delayed between each simulation frame. You can do 1 millisecond, which is a good number because from there you can time each task easier.
 
-####The Delay object
+#### The Delay object
 The Delay object is used to delay a task for a given number of simulation frames.
 Examine the code snippet below:
 ```Java
