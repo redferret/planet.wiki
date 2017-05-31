@@ -9,15 +9,15 @@ private class GeologicalUpdateFactory implements TaskFactory {
 
     @Override
     public Task buildTask() {
-        return new GeologicalUpdate(Geosphere.this);
+        return new GeologicalResourceUpdate();
     }
 
-    private class GeologicalUpdate extends GeologicalUpdateTask {
+    private class GeologicalResourceUpdate extends GeologicalUpdateTask {
 
         private Delay geologicDelay;
 
-        public GeologicalUpdate(Geosphere geosphere) {
-            super(geosphere);
+        public GeologicalResourceUpdate() {
+            super(Geosphere.this);
         }
 
         public void construct() {
