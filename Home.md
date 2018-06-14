@@ -2,7 +2,7 @@
 
 This home page will be used to describe any changes pending on the wiki itself as newer versions of the project are released. 
 
-Keep in mind this wiki is still being added onto and changed as the framework develops. 
+Keep in mind this wiki is still being added onto and changed as the framework develops so some parts may be out of date. 
 
 The simulation is very new therefore not many features are available yet and the visual model of the planet isn't fully implemented and very raw. 
 
