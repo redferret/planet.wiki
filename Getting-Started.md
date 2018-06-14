@@ -26,25 +26,7 @@ The BasicPlanet also encapsulates TestWorld, a world test object used for writin
 The TestWorld object extends the abstract object Planet and there are a few bits of code needed to get a world started. Planet encapsulates a PlanetSurface. The PlanetSurface extends from a SurfaceMap which is also a thread that posts updates on the time scales and the age of the planet as well as calling that update method given by the DisplayAdapter.
 The SurfaceMap encapsulates a Map of cells and other various methods for accessing this map. The map is a ConcurrentHashMap used for multithreading. The simulation can be setup to have multiple threads working on the surface at the same time, therefore the simulation can also be setup to have a high resolution surface, possibly 2048x2048, by creating multiple SurfaceThreads that act on a section of the map, this can just be specified by the Planet constructor. There are collisions of shared resources but it is still limited to only the edges of each section. To read more about the simulation and multithreading [read this page](https://github.com/redferret/planet/wiki/Threads).
 
-##### Inheritance
-
-The base for a planet is the SurfaceMap. Inside the map is a hashmap that is concurrent, `ConcurrentHashMap`, which is a favorable data structure for concurrency. Inside the map is a high level abstraction called a PlanetCell. This object extends ( -> ) as follows:
-
-PlanetCell -> AtmoCell -> BioCell -> HydroCell -> GeoCell -> Mantel -> Cell
-
-There is a similar layout for the SurfaceMap.
-
-PlanetSurface -> Atmosphere -> Biosphere -> Hydrosphere -> Geosphere -> Surface -> SurfaceMap
-
-The idea of this type of inheritance is to make the connection between all the systems on the planet. The HydroCell is a GeoCell but in a sense that the HydroCell extends the GeoCell and can act on the Geosphere.
-The Hydrosphere and Geosphere are just classes that get instantiated and encapsulate code that works on the surface in their own way. The Geosphere contains code that does geological things like sediment deposition, volcanoes, plate tectonics etc.
-
-This hierarchy is mostly useful to organize code. If all these abstractions were in one file, like Cell, or Surface, then these files would be _huge_.
-
-But this raises concerns about design with implementation inheritance rather than the better practices of interface inheritance. Interface inheritance makes sense and can be a much better design pattern than implementation inheritance because of the tight coupling issue that can be created but this simulation at it's core has tightly coupled systems. The design is to make each inheritance as loosely coupled as possible while still using implementation inheritance patterns to keep the code organized and small in each file.
- 
-
-#### The TestWorld and DisplayAdapter
+#### The TestWorld
 
 In the constructor of the BasicJView you can see how to connect a display to the simulation.
 ```Java
