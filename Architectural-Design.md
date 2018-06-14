@@ -1,7 +1,7 @@
 ### Framework
-The simulation is built on the SurfaceMap which wraps several key elements, the Map<Integer, AtomicData<Cell>> and an ExecutorService which creates a pool of threads that will work on the Map.
+The simulation is built on a SurfaceMap which wraps several key elements, the Map<Integer, Cell> and an ExecutorService which creates a pool of threads that will work on the Map.
 
-A Surface extends the SurfaceMap to organize a low-level abstraction of the planet's surface. A Surface extension would be the Geosphere, Hydrosphere, etc. Inside of these extensions are task factories that will wrap an extended class called *Task where * is the name of the task. A simple example is shown below.
+A Surfaces extend the SurfaceMap to organize a low-level abstraction of the planet's surface. A Surface extension would be the Geosphere, Hydrosphere, etc. Inside of these extensions are task factories that will wrap an extended class called *Task where * is the name of the task. A simple example is shown below.
 
 Inside the Geosphere:
 ```Java
